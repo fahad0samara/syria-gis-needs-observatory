@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syria GIS Needs Observatory — Synthetic Demo</title>
+<meta name="description" content="Governorate-level humanitarian needs severity demonstrator: tile-grid cartogram, transparent Needs Severity Index, missing-data handling, accessible table alternative. All data synthetic.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="src/theme.js"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="project-gis">
+<a class="skip-link" href="#main">Skip to content</a>
+  <div class="topbar"><div class="topbar-inner">
+    <a class="brand" href="https://syria-gis-needs-observatory.vercel.app" aria-label="GIS Needs Observatory home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V9m8 10V5m8 14v-8"/></svg></span>
+      <span class="brand-text"><strong>Fahad Samara</strong><small>Field Console</small></span></a>
+    <nav class="crumbs" aria-label="Breadcrumb"><span>Portfolio</span><span aria-hidden="true">/</span><span aria-current="page">GIS Needs Observatory</span></nav>
+    <nav class="switcher" aria-label="Portfolio projects"><a href="https://arabic-llm-evaluation-dialect-detec.vercel.app">Arabic LLM Evaluator</a><a href="https://multi-agent-research-copilot-one.vercel.app">Multi-Agent Copilot</a><a href="https://syria-humanitarian-data-pipeline.vercel.app">Humanitarian Pipeline</a><a href="https://syria-gis-needs-observatory.vercel.app" aria-current="page">GIS Needs Observatory</a></nav>
+    <button type="button" class="theme-toggle" aria-pressed="false" aria-label="Switch to dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <span>Theme</span></button>
+  </div></div>
+<header>
+  <p class="banner" role="note"><svg class="alert-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3Zm0 7v4m0 3.5v.5"/></svg><span><strong>SYNTHETIC DEMO DATA</strong> — every number on this page is
+  invented for demonstration of method and interface. It is not measured, estimated, or sourced from
+  OCHA, UN agencies, NGOs, or any authority, and must never be quoted, screenshotted, or reused as a
+  real statistic about Syria.</span></p>
+  <p class="eyebrow">GeoAI · Humanitarian needs · Tile-grid cartogram</p>
+  <h1>Syria GIS Needs Observatory</h1>
+  <p class="lede">How governorate-level (Admin-1) needs severity and service-coverage gaps can be
+  computed transparently, mapped accessibly, and audited — using a tile-grid cartogram instead of
+  real boundaries. Tile grid — not to scale, boundaries not shown.</p>
+  <div class="kpi-row" aria-label="Key facts"><div class="kpi-card"><span class="kpi-label">Governorates</span><strong class="kpi-figure">14</strong><span class="kpi-note">Admin-1 tiles, equal area</span></div><div class="kpi-card"><span class="kpi-label">NSI components</span><strong class="kpi-figure">6</strong><span class="kpi-note">weighted, fully auditable</span></div><div class="kpi-card"><span class="kpi-label">Severity scale</span><strong class="kpi-figure">1–5</strong><span class="kpi-note">JIAF-style classes, fixed thresholds</span></div><div class="kpi-card"><span class="kpi-label">Data status</span><strong class="kpi-figure">Synthetic</strong><span class="kpi-note">invented numbers, method demo</span></div></div>
+</header>
+
+<main id="main">
+  <section aria-labelledby="controls-h">
+    <h2 id="controls-h" class="visually-hidden">Filters</h2>
+    <div class="controls">
+      <div>
+        <span class="control-label" id="sector-label">Sector focus</span>
+        <div id="sector-filters" role="group" aria-labelledby="sector-label" class="btn-row"></div>
+      </div>
+      <div>
+        <span class="control-label" id="class-label">Severity class (dim others)</span>
+        <div id="class-filters" role="group" aria-labelledby="class-label" class="btn-row"></div>
+      </div>
+      <div class="btn-row">
+        <label>Search <input type="search" id="search" placeholder="Idlib, SY07, إدلب" autocomplete="off"></label>
+        <span role="group" aria-label="View">
+          <button type="button" id="view-map" aria-pressed="true">Map</button>
+          <button type="button" id="view-table" aria-pressed="false">Table</button>
+        </span>
+        <button type="button" id="reset">Reset</button>
+        <button type="button" id="export">Download CSV (synthetic demo data)</button>
+      </div>
+    </div>
+    <div id="rail-kpis" aria-label="Computed key figures (synthetic)"></div>
+    <h3 id="ranking-h">Ranking — highest severity first</h3>
+    <ol id="ranking" aria-labelledby="ranking-h"></ol>
+    <p id="live" aria-live="polite" class="note"></p>
+    <p id="data-warning" role="alert" class="banner" hidden></p>
+  </section>
+
+  <section aria-labelledby="map-title">
+    <h2 id="map-title">Needs Severity Index (all sectors)</h2>
+    <div id="legend"></div>
+    <div id="map-container"></div>
+    <div id="table-container" hidden></div>
+    <p class="note">Keyboard: Tab through tiles, Enter/Space selects (opens the detail drawer),
+    arrow keys move on the grid, Esc closes the drawer. Filtered-out tiles dim to 35% but stay focusable.</p>
+    <div id="timeline" aria-label="Synthetic monthly timeline"></div>
+  </section>
+
+  <section aria-labelledby="detail-h" id="detail-drawer" aria-hidden="true">
+    <h2 id="detail-h">Governorate detail</h2>
+    <div id="detail"></div>
+  </section>
+
+  <section aria-labelledby="methodology-h">
+    <h2 id="methodology-h">Methodology</h2>
+    <div id="methodology-body"></div>
+  </section>
+</main>
+
+<footer>
+  <p><svg class="alert-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3Zm0 7v4m0 3.5v.5"/></svg> Synthetic demo data — invented numbers, not real statistics about Syria. Not for operational
+  use. Codes follow the OCHA COD-AB concept; verify against the current official release before any
+  real-data use. MIT licence.</p>
+</footer>
+
+<noscript>
+  <p class="banner">JavaScript is disabled, so the interactive map cannot run. Static synthetic demo
+  table below — invented numbers, not real statistics.</p>
+  <table>
+    <caption>Needs Severity Index by governorate — SYNTHETIC DEMO DATA</caption>
+    <thead><tr><th scope="col">Code</th><th scope="col">Governorate</th><th scope="col">NSI</th><th scope="col">Class</th></tr></thead>
+    <tbody>
+      <tr><td>SY01</td><td>Damascus</td><td>36.0</td><td>2 Moderate</td></tr>
+      <tr><td>SY02</td><td>Aleppo</td><td>65.6</td><td>4 Severe</td></tr>
+      <tr><td>SY03</td><td>Rif Dimashq</td><td>57.2</td><td>3 High</td></tr>
+      <tr><td>SY04</td><td>Homs</td><td>51.7</td><td>3 High</td></tr>
+      <tr><td>SY05</td><td>Hama</td><td>53.8</td><td>3 High</td></tr>
+      <tr><td>SY06</td><td>Latakia</td><td>33.1</td><td>2 Moderate</td></tr>
+      <tr><td>SY07</td><td>Idlib</td><td>82.5</td><td>5 Extreme</td></tr>
+      <tr><td>SY08</td><td>Al-Hasakah</td><td>67.7</td><td>4 Severe (partial data)</td></tr>
+      <tr><td>SY09</td><td>Deir ez-Zor</td><td>74.6</td><td>4 Severe (partial data)</td></tr>
+      <tr><td>SY10</td><td>Tartus</td><td>15.9</td><td>1 Low</td></tr>
+      <tr><td>SY11</td><td>Raqqa</td><td>70.8</td><td>4 Severe</td></tr>
+      <tr><td>SY12</td><td>Daraa</td><td>48.9</td><td>3 High</td></tr>
+      <tr><td>SY13</td><td>As-Suwayda</td><td>33.5</td><td>2 Moderate</td></tr>
+      <tr><td>SY14</td><td>Quneitra</td><td>—</td><td>Insufficient data</td></tr>
+    </tbody>
+  </table>
+</noscript>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
